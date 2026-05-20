@@ -4,8 +4,8 @@ FlowForge AI is a full-stack automation app where a user can describe a simple w
 
 ## Live Demo
 
-Frontend Live Demo: Coming Soon  
-Backend API: Coming Soon
+Frontend Live Demo: https://flow-forge-ai-tan.vercel.app
+Backend API: your Render backend URL
 
 ## Project Overview
 
