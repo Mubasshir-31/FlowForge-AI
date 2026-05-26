@@ -7,7 +7,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..', '..')
 const screenshotDir = path.join(rootDir, 'docs', 'screenshots')
 const frontendUrl = 'http://localhost:5173'
-const backendUrl = 'http://127.0.0.1:8000'
+const backendUrl = process.env.VITE_API_BASE_URL?.replace(/\/$/, '')
+
+if (!backendUrl) {
+  throw new Error('Set VITE_API_BASE_URL before capturing screenshots.')
+}
 
 async function save(page, name, fullPage = true) {
   await page.screenshot({

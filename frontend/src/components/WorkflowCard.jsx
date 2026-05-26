@@ -1,4 +1,5 @@
 import toast from 'react-hot-toast'
+import { apiBaseUrl } from '../api/axios'
 
 function WorkflowCard({
   workflow,
@@ -12,7 +13,7 @@ function WorkflowCard({
   isDeleting,
 }) {
   const webhookUrl = workflow.webhook_url
-    ? `http://127.0.0.1:8000${workflow.webhook_url}`
+    ? `${apiBaseUrl}${workflow.webhook_url}`
     : 'Not available'
 
   async function copyWebhookUrl() {
